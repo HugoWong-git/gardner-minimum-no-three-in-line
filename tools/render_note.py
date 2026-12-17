@@ -8,7 +8,7 @@ import re
 parser=ArgumentParser(description=__doc__)
 # Option, output basename, CSS class, running title, running subtitle.
 documents = {
-    'report': ('Report', 'overview', 'RESEARCH OVERVIEW', 'DECEMBER 2026'),
+    'report': ('gardner-minimum-no-three-in-line-all-slopes', 'overview', 'RESEARCH OVERVIEW', 'DECEMBER 2026'),
     'note': ('Research-note', 'note', 'COMPUTATIONAL RESEARCH NOTE', '13 × 13 AND 14 × 14'),
     'hand': ('By-hand', 'hand', 'PENCIL-AND-PAPER PROOF', '13 × 13'),
     'symmetry': ('Symmetry', 'sym', 'SYMMETRY AND COMPLETENESS', '13 × 13 AND 14 × 14'),
@@ -39,7 +39,13 @@ work.mkdir(exist_ok=True)
 title,category,label,size=documents[args.document]
 html=work/(title+'.html')
 pdf=root/'docs'/(title+'.pdf')
-source=root/'docs'/(title+'.md' if title != 'Research-note' else 'Proof.md')
+
+
+def source_path(key):
+    # The introduction and small-grid proof retain their existing public URLs.
+    stem={'report': 'Report', 'note': 'Proof'}.get(key, documents[key][0])
+    return root/'docs'/(stem+'.md')
+
 
 css="""
 @page{size:A4;margin:0}
@@ -180,7 +186,7 @@ def format_sections(content, label, right, footer):
 
 def format_html():
     from html import escape
-    content=source.read_text(encoding='utf-8')
+    content=source_path(args.document).read_text(encoding='utf-8')
     name=escape(content.splitlines()[0].strip('# '))
     if args.document == 'report':
         # Reset page numbers in each part so that its original cross-references
@@ -189,9 +195,8 @@ def format_html():
         parts=[('report','AI-GENERATED RESEARCH DRAFT',3), ('shifted','PART A',13),
                ('note','PART B',10), ('threshold','PART C',5)]
         for key,part,count in parts:
-            stem,style,heading,info=documents[key]
-            path=root/'docs'/('Proof.md' if key=='note' else stem+'.md')
-            chapter=path.read_text(encoding='utf-8')
+            _,style,heading,info=documents[key]
+            chapter=source_path(key).read_text(encoding='utf-8')
             if key=='report':
                 chapter=chapter.replace('Maximal No-Three-in-Line','Maximal<br>No-Three-in-Line',1)
             right=info if key=='report' else heading

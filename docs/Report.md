@@ -24,7 +24,7 @@ The key observation is that the two colors of a checkerboard share the same row 
 
 OpenAI Codex developed the mathematical arguments, wrote the code and formal proofs, ran the computations, and drafted the manuscript. The repository owner shares this work and claims no research contribution or authorship. The results have not undergone independent peer review. No claim of priority is made.
 
-**Code and data** &ensp; [github.com/HugoWong-git/gardner-grid-13](https://github.com/HugoWong-git/gardner-grid-13)
+**Code and data** &ensp; [github.com/HugoWong-git/gardner-minimum-no-three-in-line](https://github.com/HugoWong-git/gardner-minimum-no-three-in-line)
 
 ## 2. A finite inequality and its consequences
 
@@ -73,7 +73,7 @@ On sides 13 and 14 the C++ and Rust searches start from pairs and triangles, res
 
 ### Formal and computational evidence
 
-Coq checks Theorem 1, the finite prime intervals, the twelve-point examples and the small-grid search reductions. The coordinate-list verification, the analytic prime estimates and the exhaustive eleven-point searches are external to Coq. The repository contains the [formal statements](https://github.com/HugoWong-git/gardner-grid-13/tree/main/formal) and [reproduction instructions](https://github.com/HugoWong-git/gardner-grid-13/tree/main/results).
+Coq checks Theorem 1, the finite prime intervals, the twelve-point examples and the small-grid search reductions. The coordinate-list verification, the analytic prime estimates and the exhaustive eleven-point searches are external to Coq. The repository contains the [formal statements](https://github.com/HugoWong-git/gardner-minimum-no-three-in-line/tree/main/formal) and [reproduction instructions](https://github.com/HugoWong-git/gardner-minimum-no-three-in-line/tree/main/results).
 
 | Part | Contents | Length |
 |:---|:---|---:|
