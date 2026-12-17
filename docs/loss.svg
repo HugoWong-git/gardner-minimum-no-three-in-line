@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 238" role="img">
+<title>Deleting the upper left dot</title><desc>The center stays blocked. Eight other sites lose their only blocking pair, giving a loss of eight.</desc>
+<rect width="760" height="238" fill="#f0f5f4" rx="15"/>
+<g fill="#173449" font-size="11" font-family="Lato, Arial, sans-serif">
+<g transform="translate(31,54)">
+<path d="M0 0H144M0 0V144" stroke="#cbdadb"/>
+<path d="M0 36H144M36 0V144" stroke="#cbdadb"/>
+<path d="M0 72H144M72 0V144" stroke="#cbdadb"/>
+<path d="M0 108H144M108 0V144" stroke="#cbdadb"/>
+<path d="M0 144H144M144 0V144" stroke="#cbdadb"/>
+<path d="M0 0L144 0" stroke="#6ea498" stroke-width="2"/>
+<path d="M0 0L0 144" stroke="#6ea498" stroke-width="2"/>
+<path d="M0 0L144 144" stroke="#6ea498" stroke-width="2"/>
+<path d="M144 0L0 144" stroke="#6ea498" stroke-width="2"/>
+<path d="M144 0L144 144" stroke="#6ea498" stroke-width="2"/>
+<path d="M0 144L144 144" stroke="#6ea498" stroke-width="2"/>
+<circle cx="0" cy="0" r="9" fill="#08725f"/>
+<circle cx="0" cy="36" r="4.5" fill="#173449"/>
+<circle cx="0" cy="72" r="4.5" fill="#173449"/>
+<circle cx="0" cy="108" r="4.5" fill="#173449"/>
+<circle cx="0" cy="144" r="9" fill="#08725f"/>
+<circle cx="36" cy="0" r="4.5" fill="#173449"/>
+<circle cx="36" cy="36" r="4.5" fill="#173449"/>
+<circle cx="36" cy="72" r="2.5" fill="#9eb7bc"/>
+<circle cx="36" cy="108" r="4.5" fill="#173449"/>
+<circle cx="36" cy="144" r="4.5" fill="#173449"/>
+<circle cx="72" cy="0" r="4.5" fill="#173449"/>
+<circle cx="72" cy="36" r="2.5" fill="#9eb7bc"/>
+<circle cx="72" cy="72" r="4.5" fill="#173449"/>
+<circle cx="72" cy="108" r="2.5" fill="#9eb7bc"/>
+<circle cx="72" cy="144" r="4.5" fill="#173449"/>
+<circle cx="108" cy="0" r="4.5" fill="#173449"/>
+<circle cx="108" cy="36" r="4.5" fill="#173449"/>
+<circle cx="108" cy="72" r="2.5" fill="#9eb7bc"/>
+<circle cx="108" cy="108" r="4.5" fill="#173449"/>
+<circle cx="108" cy="144" r="4.5" fill="#173449"/>
+<circle cx="144" cy="0" r="9" fill="#08725f"/>
+<circle cx="144" cy="36" r="4.5" fill="#173449"/>
+<circle cx="144" cy="72" r="4.5" fill="#173449"/>
+<circle cx="144" cy="108" r="4.5" fill="#173449"/>
+<circle cx="144" cy="144" r="9" fill="#08725f"/>
+<circle cx="72" cy="72" r="10" fill="none" stroke="#41779e" stroke-width="2.3"/>
+<text x="172" y="18" font-size="19" fill="#08725f" font-weight="700">Four dots</text>
+<text x="172" y="46" font-size="19" fill="#173449" font-weight="700">17 blocked</text>
+<text x="172" y="81" font-size="16" fill="#173449" font-weight="400">The center has</text>
+<text x="172" y="103" font-size="16" fill="#173449" font-weight="400">two blocking pairs.</text>
+</g>
+<g transform="translate(399,54)">
+<path d="M0 0H144M0 0V144" stroke="#cbdadb"/>
+<path d="M0 36H144M36 0V144" stroke="#cbdadb"/>
+<path d="M0 72H144M72 0V144" stroke="#cbdadb"/>
+<path d="M0 108H144M108 0V144" stroke="#cbdadb"/>
+<path d="M0 144H144M144 0V144" stroke="#cbdadb"/>
+<path d="M144 0L0 144" stroke="#6ea498" stroke-width="2"/>
+<path d="M144 0L144 144" stroke="#6ea498" stroke-width="2"/>
+<path d="M0 144L144 144" stroke="#6ea498" stroke-width="2"/>
+<circle cx="0" cy="0" r="2.5" fill="#9eb7bc"/>
+<circle cx="0" cy="36" r="6.5" fill="#ffde9b" stroke="#a45707" stroke-width="2"/>
+<circle cx="0" cy="72" r="6.5" fill="#ffde9b" stroke="#a45707" stroke-width="2"/>
+<circle cx="0" cy="108" r="6.5" fill="#ffde9b" stroke="#a45707" stroke-width="2"/>
+<circle cx="0" cy="144" r="9" fill="#08725f"/>
+<circle cx="36" cy="0" r="6.5" fill="#ffde9b" stroke="#a45707" stroke-width="2"/>
+<circle cx="36" cy="36" r="6.5" fill="#ffde9b" stroke="#a45707" stroke-width="2"/>
+<circle cx="36" cy="72" r="2.5" fill="#9eb7bc"/>
+<circle cx="36" cy="108" r="4.5" fill="#173449"/>
+<circle cx="36" cy="144" r="4.5" fill="#173449"/>
+<circle cx="72" cy="0" r="6.5" fill="#ffde9b" stroke="#a45707" stroke-width="2"/>
+<circle cx="72" cy="36" r="2.5" fill="#9eb7bc"/>
+<circle cx="72" cy="72" r="4.5" fill="#173449"/>
+<circle cx="72" cy="108" r="2.5" fill="#9eb7bc"/>
+<circle cx="72" cy="144" r="4.5" fill="#173449"/>
+<circle cx="108" cy="0" r="6.5" fill="#ffde9b" stroke="#a45707" stroke-width="2"/>
+<circle cx="108" cy="36" r="4.5" fill="#173449"/>
+<circle cx="108" cy="72" r="2.5" fill="#9eb7bc"/>
+<circle cx="108" cy="108" r="6.5" fill="#ffde9b" stroke="#a45707" stroke-width="2"/>
+<circle cx="108" cy="144" r="4.5" fill="#173449"/>
+<circle cx="144" cy="0" r="9" fill="#08725f"/>
+<circle cx="144" cy="36" r="4.5" fill="#173449"/>
+<circle cx="144" cy="72" r="4.5" fill="#173449"/>
+<circle cx="144" cy="108" r="4.5" fill="#173449"/>
+<circle cx="144" cy="144" r="9" fill="#08725f"/>
+<circle cx="72" cy="72" r="10" fill="none" stroke="#41779e" stroke-width="2.3"/>
+<text x="172" y="18" font-size="19" fill="#08725f" font-weight="700">Three dots</text>
+<text x="172" y="46" font-size="19" fill="#173449" font-weight="700">9 blocked</text>
+<text x="172" y="81" font-size="16" fill="#a45707" font-weight="400">Eight sites reopen.</text>
+<text x="172" y="103" font-size="16" fill="#173449" font-weight="400">The center stays</text>
+<text x="172" y="125" font-size="16" fill="#173449" font-weight="400">blocked.</text>
+</g>
+</g></svg>

@@ -1,0 +1,11 @@
+grid 13 budget 10
+depth 2 visited 634
+depth 3 visited 55621
+depth 4 visited 1581689
+depth 5 visited 30653039
+depth 6 visited 272148889
+depth 7 visited 599969008
+depth 8 visited 80645761
+depth 9 visited 131559
+depth 10 visited 0
+none through 10

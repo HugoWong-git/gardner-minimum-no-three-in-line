@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 762 290" role="img">
+<title>Six sites on a single straight line</title><desc>From column 86 and row 1 move fifteen columns left and nineteen rows down each time. The site at column 56 and row 39 is blocked.</desc>
+<rect width="762" height="290" fill="#f0f5f4" rx="15"/>
+<g fill="#173449" font-size="11" font-family="Lato, Arial, sans-serif">
+<rect x="10" y="10" width="338" height="270" rx="11" fill="white"/>
+<path d="M271 32L91 260" fill="none" stroke="#b26119" stroke-width="2.5"/>
+<path d="M271 32H235V77.6" fill="none" stroke="#699f96" stroke-width="1.5"/>
+<circle cx="271" cy="32.0" r="5.4" fill="#08725f" stroke="#08725f" stroke-width="2.4"/>
+<text x="286" y="37.0" font-size="15" fill="#08725f" font-weight="bold">(86,1)</text>
+<circle cx="235" cy="77.6" r="5.4" fill="white" stroke="#a45707" stroke-width="2.4"/>
+<text x="250" y="82.6" font-size="15" fill="#a45707" font-weight="bold">(71,20)</text>
+<circle cx="199" cy="123.2" r="12" fill="#fde4be"/>
+<circle cx="199" cy="123.2" r="5.4" fill="white" stroke="#a45707" stroke-width="2.4"/>
+<text x="214" y="128.2" font-size="15" fill="#a45707" font-weight="bold">(56,39)</text>
+<circle cx="163" cy="168.8" r="5.4" fill="white" stroke="#a45707" stroke-width="2.4"/>
+<text x="178" y="173.8" font-size="15" fill="#a45707" font-weight="bold">(41,58)</text>
+<circle cx="127" cy="214.4" r="5.4" fill="white" stroke="#a45707" stroke-width="2.4"/>
+<text x="142" y="219.4" font-size="15" fill="#a45707" font-weight="bold">(26,77)</text>
+<circle cx="91" cy="260.0" r="5.4" fill="#08725f" stroke="#08725f" stroke-width="2.4"/>
+<text x="106" y="265.0" font-size="15" fill="#08725f" font-weight="bold">(11,96)</text>
+<text x="32" y="40" font-size="17" font-weight="bold">One step</text>
+<text x="32" y="66" font-size="16">15 left, 19 down</text>
+<g transform="translate(374 41)" font-size="18">
+<text y="0" font-size="14" fill="#08725f" font-weight="bold" letter-spacing="1">CHECK ONE SITE</text>
+<text y="37" font-size="23" font-weight="bold">Why is (56,39) blocked?</text>
+<text y="82">To the first dot</text><text y="82" x="325" text-anchor="end">(30, −38)</text>
+<text y="116">To the other dot</text><text y="116" x="325" text-anchor="end">(−45, 57)</text>
+<path d="M0 139H326" stroke="#bdd6d0"/>
+<text y="173" font-weight="bold">30 × 57 = (−38) × (−45)</text>
+<text y="208" fill="#a45707">Both products are 1,710.</text>
+</g>
+</g></svg>

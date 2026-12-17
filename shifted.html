@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gardner’s grid · Two completions</title>
+<style>
+:root{--ink:#112f40;--muted:#455e6b;--paper:#f7f7f1;--teal:#086655;--orange:#a44600;--blue:#315e99;--rule:#c7d6d4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Lato,Calibri,Arial,sans-serif}
+main{max-width:1110px;margin:auto;padding:0 24px 34px}
+header,nav,.brand,.controls,.key,.key span,figcaption,.bottom,.group{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,figcaption,.bottom{justify-content:space-between}
+header{border-bottom:1px solid #9bbeb6;padding:15px 0 12px}
+.brand,.tag{text-transform:uppercase;letter-spacing:.12em;font-weight:800;font-size:12px;color:var(--teal)}
+.brand{font-size:13px}
+nav{gap:19px;font-size:14px;font-weight:bold}
+a{color:var(--teal);text-underline-offset:.17em}
+h1,h2,p,figure{margin:0}
+h1,h2{font:normal 25px/1.16 Georgia,serif;letter-spacing:-.02em}
+h1{margin:17px 0 5px;font-size:clamp(32px,4.3vw,46px)}
+p{hyphens:auto;text-align:justify}
+.lead{color:var(--muted);max-width:885px}
+.controls{margin:17px 0 14px;font-weight:bold;font-size:14px}
+button,select{background:#fff;border:1px solid #aac2bf;border-radius:6px;font:700 14px Lato,Calibri,Arial,sans-serif;color:var(--ink);padding:8px 12px;min-height:37px;cursor:pointer}
+button:hover,select:hover{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+:focus-visible{outline:3px solid #b95c00;outline-offset:3px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+figure{margin:0;border:1px solid var(--rule);border-radius:12px;background:white;padding:13px 18px}
+figcaption h2{font:800 18px Lato,Calibri,Arial,sans-serif}
+figcaption span{font-weight:700;font-variant-numeric:tabular-nums;color:var(--teal)}
+.grid{display:block;width:100%;max-width:360px;aspect-ratio:1;margin:5px auto;cursor:crosshair;touch-action:manipulation}
+.bottom{color:var(--muted);font-size:14px;gap:4px;border-top:1px solid #dce8e5;padding-top:8px}
+.key{gap:9px 23px;font-size:14px;color:var(--muted);justify-content:center;margin:12px 0}
+.key span{gap:6px}
+i{display:inline-block;border-radius:50%;width:10px;height:10px;background:var(--teal)}
+i.copied{background:var(--orange)}
+i.added{background:var(--blue)}
+.trace{background:#e3efeb;display:flex;align-items:center;gap:13px;flex-wrap:wrap;border-radius:10px;padding:12px 16px}
+.trace button{padding:6px 11px;line-height:1}
+.trace .group{gap:8px}
+#position{min-width:6.4em;font-size:14px;font-weight:bold;text-align:center}
+#site{flex:1;min-width:200px;font-size:15px}
+#result{margin:16px 0 17px;border-radius:10px;color:#fff;background:var(--ink);padding:15px 18px;font-size:16px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#result strong{font-size:17px}
+#ratio{font:20px Georgia,serif;font-variant-numeric:tabular-nums}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+h2{font-size:23px}
+p{margin:7px 0 11px}
+footer{border-top:1px solid var(--rule);color:var(--muted);padding-top:11px;margin-top:5px;font-size:14px}
+#show{margin-left:auto}
+button[aria-pressed=true]{background:#eaf4ed;border-color:var(--teal)}
+#show[aria-pressed=true]{background:var(--teal);color:#fff}
+@media(max-width:830px){
+ main{padding:0 14px 25px}
+ .cards{gap:10px}
+ figure{padding:10px}
+ #show{margin:0}
+ nav{gap:7px 14px}
+ figcaption h2{font-size:16px}
+}
+@media(max-width:640px){
+ main{max-width:490px}
+ .cards,.how{grid-template-columns:1fr;gap:12px}
+ .controls{gap:8px}
+ .key{gap:5px 14px}
+ .trace{gap:8px}
+ #site{flex-basis:100%}
+ #result{gap:7px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32">
+<path d="M3 16H29M16 3V29M3 3L29 29" stroke="#86a9a2" stroke-width="1.5"/>
+<g fill="#086a58"><circle cx="4" cy="4" r="3.2"/><circle cx="4" cy="16" r="3.2"/><circle cx="16" cy="4" r="3.2"/><circle cx="28" cy="16" r="3.2"/><circle cx="16" cy="28" r="3.2"/></g><circle cx="16" cy="16" r="2.6" fill="#fff" stroke="#ac5100" stroke-width="1.8"/></svg>Gardner’s grid</div>
+<nav><a href="index.html">Small grids</a><a href="bounds.html">Every size</a><a href="doubling.html">Double and fill</a><a href="large.html">Large grids</a><a href="docs/Shifted.pdf">Read the proof</a></nav>
+</header>
+<h1>How one grid helps finish another</h1>
+<p class="lead">No three dots may lie on a straight line. Finish the first grid, copy its middle band to a fresh grid and stretch the copy sideways. Finish again and keep the smaller result. For each side n ≥ 3, the proof guarantees at least one complete pattern with 1.95n dots or fewer.</p>
+<div class="controls">
+<div class="group"><label for="prime">Prime p</label><select id="prime"><option>5</option><option selected>7</option><option>11</option><option>13</option></select></div>
+<div class="group"><label for="side">Grid</label><select id="side"></select></div>
+<button id="example">Worked example</button>
+<button id="show" aria-pressed="true">Show B complete</button>
+</div>
+<div class="cards">
+<figure>
+<figcaption><h2>A · Finish the first grid</h2><span id="countA"></span></figcaption>
+<svg class="grid" id="A" viewBox="0 0 400 400" tabindex="0" role="img" aria-describedby="site"></svg>
+<div class="bottom"><span id="seed"></span><span id="strip"></span></div>
+</figure>
+<figure>
+<figcaption><h2 id="titleB">B · Finish the copy</h2><span id="countB"></span></figcaption>
+<svg class="grid" id="B" viewBox="0 0 400 400" tabindex="0" role="img" aria-describedby="site"></svg>
+<div class="bottom"><span id="band"></span><span id="extras"></span></div>
+</figure>
+</div>
+<div class="key"><span><i></i>Starting dot in A</span><span><i class="copied"></i>Copied dot</span><span><i class="added"></i>Other added dot</span></div>
+<div class="trace">
+<div class="group"><button id="prev" aria-label="Previous copied dot">←</button><span id="position"></span><button id="next" aria-label="Next copied dot">→</button></div>
+<div id="site" role="status"></div>
+</div>
+<div id="result"><strong id="winner"></strong><span id="ratio"></span></div>
+<section class="how">
+<div><h2>Trace a dot</h2>
+<p id="copyText"></p>
+<p>Select any site to see its coordinates or a line blocking it. You can also focus a grid and use the arrow keys. Each copy keeps its row. Switch off “Show B complete” to see just the copied dots and any sites they leave open.</p></div>
+<div><h2>Why count the orange dots?</h2>
+<p id="why"></p>
+<p>The proof uses how many places remain on each row to limit the combined size of the two sets. The resulting bound applies to every grid of side at least three. The <a href="docs/Shifted.pdf">illustrated proof</a> also explains how to choose the starting dots.</p></div>
+</section>
+<footer>Generated by OpenAI Codex. Dots use column then row, starting at 1 in the upper left. These examples show how the method works. A different way of finishing a grid might use fewer dots. The demonstration runs offline.</footer>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const coord=([x,y])=>'('+x+', '+y+')';
+const equal=([x,y],[a,b])=>x===a&&y===b;
+function gcd(a,b){while(b)[a,b]=[b,a%b];return Math.abs(a)}
+// Use the labels in the paper. Break ties between levels by increasing c.
+function seed(p,n) {
+  const b=Math.ceil(Math.max(n,4*p)/28);
+  const weight=y=>[2,3,4,5,6].reduce((a,k)=>a+Math.max(0,Math.abs(y-14*b)-2*b*k),0);
+  const label=u=>u%3===0?0:(p-u)%3===0?-1:2*u<p?1:-2;
+  const special=k=>k===1||k===-2;
+  let best=null;
+  for(let c=1;c<p;c++){
+    const t=3*c%p,dots=[];
+    for(let u=1;u<p;u++){
+      let w=1;
+      while((u*w)%p!==t)w++;
+      const k=label(u),l=label(w);
+      let cut=null;
+      if(special(k)===special(l)){
+        cut=special(k)?[Number(k===1),Number(l===-2)]:[Number(k===-1),Number(l===0)];
+      }
+      for(let i=0;i<=1;i++)for(let j=0;j<=1;j++){
+        if(!cut||!equal(cut,[i,j]))dots.push([1+u+3*p*i,p+2*((w+p*l)/3+p*j)]);
+      }
+    }
+    // The sum of row allowances is the same for each level.
+    const score=dots.reduce((a,[x,y])=>a+152*b-weight(y),0);
+    if(best===null||score>best.score)best={t,score,dots};
+  }
+  return {t:best.t,dots:best.dots.filter(([x,y])=>x<=n&&y<=n)};
+}
+function grid(n,initial,complete){
+  const dots=[],cells=Array(n*n).fill(null),id=(x,y)=>(y-1)*n+x-1;
+  function add(x,y){
+    if(cells[id(x,y)])throw Error('Illegal dot');
+    for(let k=0;k<dots.length;k++){
+      const [a,b]=dots[k],g=gcd(x-a,y-b),dx=(x-a)/g,dy=(y-b)/g;
+      for(const s of [-1,1]){
+        for(let i=x+s*dx,j=y+s*dy;i>=1&&i<=n&&j>=1&&j<=n;i+=s*dx,j+=s*dy){
+          if(!cells[id(i,j)])cells[id(i,j)]={pair:[k,dots.length]};
+        }
+      }
+    }
+    cells[id(x,y)]={dot:dots.length};
+    dots.push([x,y]);
+  }
+  for(const [x,y] of initial)add(x,y);
+  const start=dots.length;
+  if(complete)for(let j=0;j<n*n;j++)if(!cells[j])add(j%n+1,Math.floor(j/n)+1);
+  return {n,dots,cells,start};
+}
+let state,selected=0;
+const origin=([x,y],n)=>[16+(x-1)*368/(n-1),16+(y-1)*368/(n-1)];
+const point=(q,n)=>origin(q,n).map(v=>v.toFixed(2)).join(' ');
+function ring(q,n,color='#15293b'){
+  const [x,y]=origin(q,n);
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+(148/n+3)+'" fill="none" stroke="'+color+'" stroke-width="2.5"/>';
+}
+function draw(name,board,copy){
+  const {n,dots,cells,start}=board,{p,width}=state,svg=el(name),step=368/(n-1);
+  const outline=(name==='A'?'<rect x="'+(16+(p-.5)*step)+'" y="'+(16-.5*step)+'" width="'+width*step+'" height="'+n*step+'" fill="#fff0d7"/>':'');
+  let mesh='',marks='';
+  for(let k=0;k<n;k++)mesh+='M16 '+(16+k*step)+'h368M'+(16+k*step)+' 16v368';
+  if(name==='B'){
+    for(let j=0;j<n;j++)for(let i=j%2;i<n;i+=2){
+      marks+='<rect x="'+(16+(i-.5)*step)+'" y="'+(16+(j-.5)*step)+'" width="'+step+'" height="'+step+'" fill="#e3f0ee"/>';
+    }
+  }
+  const points=dots.map((q,i)=>{
+    const [x,y]=origin(q,n),move=copy.some(t=>equal(q,t));
+    const color=move?'#ae4d05':i<start?'#076854':'#315e99';
+    return '<circle class="dot" cx="'+x+'" cy="'+y+'" r="'+Math.min(6,146/n)+'" fill="'+color+'" stroke="white" stroke-width=".65"/>';
+  }).join('');
+  const holes=cells.filter(c=>!c).length;
+  svg.innerHTML=outline+marks+'<path d="'+mesh+'" stroke="#afc8c6" stroke-width="'+(n>32?.56:.85)+'"/>'+points+'<g class="marks"></g>';
+  svg.setAttribute('aria-label','Grid '+name+', '+n+' by '+n+' with '+dots.length+' dots. '+holes+' open sites. Use arrow keys or Enter to inspect.');
+  el('count'+name).textContent=dots.length+' dots';
+  svg.selected=[1,1];
+}
+function clear(){
+  for(const g of document.querySelectorAll('.marks'))g.replaceChildren();
+}
+function copied(i){
+  clear();
+  const {band,transfer,n,p}=state;
+  selected=(i+band.length)%band.length;
+  const a=band[selected],b=transfer[selected];
+  el('position').textContent='Dot '+(selected+1)+' of '+band.length;
+  for(const [name,q] of [['A',a],['B',b]]){
+    el(name).querySelector('.marks').innerHTML=ring(q,n);
+    el(name).selected=q;
+  }
+  el('site').textContent='A '+coord(a)+' → B '+coord(b)+'. Column '+a[0]+' becomes 2 × ('+a[0]+' − '+p+') = '+b[0]+'. Row '+b[1]+(b[1]%2?' is odd, so this dot falls on white.':' is even, so this dot falls on the shaded color.');
+}
+function inspect(name,x,y){
+  const {n}=state,q=[x,y],{cells,dots}=state[name];
+  const found=(name==='A'?state.band:state.transfer).findIndex(t=>equal(q,t));
+  if(found>=0)return copied(found);
+  clear();
+  el('position').textContent='Copied dots';
+  el(name).selected=q;
+  const cell=cells[(y-1)*n+x-1];
+  const where=name+' '+coord(q);
+  let msg,ink=ring(q,n);
+  if(!cell)msg=where+' is open. A dot could still be added here.';
+  else if(cell.pair){
+    const [a,b]=cell.pair.map(i=>dots[i]);
+    const list=[a,q,b].sort((r,s)=>r[0]-s[0]||r[1]-s[1]);
+    ink='<path d="M'+point(list[0],n)+'L'+point(list[2],n)+'" stroke="#bb3b35" stroke-width="2.3"/>'+ring(q,n,'#bb3b35')+ring(a,n)+ring(b,n);
+    msg=where+' is blocked by the line through '+coord(a)+' and '+coord(b)+'.';
+  }else msg=where+(name==='A'&&cell.dot<state.A.start?' is one of the starting dots.':' was added while finishing the grid.');
+  el(name).querySelector('.marks').innerHTML=ink;
+  el('site').textContent=msg;
+}
+function render(restart=true){
+  const p=Number(el('prime').value), n=Number(el('side').value), width=Math.min(2*p,n/2);
+  const full=el('show').getAttribute('aria-pressed')==='true';
+  const initial=seed(p,n),A=grid(n,initial.dots,true);
+  const band=A.dots.filter(([x,y])=>p<x&&x<=p+width);
+  const transfer=band.map(([x,y])=>[2*(x-p),y]);
+  const B=grid(n,transfer,full);
+  state={p,n,width,initial,A,B,band,transfer};
+  draw('A',A,band);
+  draw('B',B,transfer);
+  const c=band.filter(([x,y])=>y%2).length,d=band.length-c;
+  el('seed').textContent=A.start+' to start · '+(A.dots.length-A.start)+' added';
+  el('strip').textContent='Columns '+(p+1)+' to '+(p+width)+' copied';
+  el('titleB').textContent=full?'B · Finish the copy':'B · Just the copy';
+  el('band').textContent=B.start+' copied · '+(B.dots.length-B.start)+' added';
+  el('extras').textContent=full?'All sites covered':B.cells.filter(cell=>!cell).length+' open sites';
+  el('copyText').textContent='The prime sets the width of the two outer strips on a grid of side '+(4*p)+'. Begin with the green dots from level '+initial.t+' of the construction. Add dots by scanning rows from top to bottom. The amber dots lie in the band of '+width+' columns. Copy them into even columns on B. Straight lines stay straight, so no three copied dots line up.';
+  el('why').textContent='On B, the count of copied dots on shaded sites is '+d+' and the number on white sites is '+c+'. Even a dot on a white site uses space on its row. Each row can hold only two dots in all.';
+  if(full){
+    const a=A.dots.length,b=B.dots.length,best=Math.min(a,b);
+    el('winner').textContent=(a===b?'Either grid works.':a<b?'Keep grid A.':'Keep grid B.')+' This uses '+best+' dots.';
+    el('ratio').textContent=best+' / '+n+((1000*best)%n?' ≈ ':' = ')+(best/n).toFixed(3)+' dots per row';
+  }else{
+    el('winner').textContent='The copied dots are only the beginning of grid B.';
+    el('ratio').textContent='Turn on “Show B complete” to compare.';
+  }
+  const odd=band.findIndex(q=>q[1]%2);
+  copied(restart?Math.max(0,odd):selected);
+}
+for(const name of ['A','B']){
+  const svg=el(name);
+  svg.addEventListener('click',ev=>{
+    const box=svg.getBoundingClientRect(),n=state.n;
+    const snap=t=>Math.max(1,Math.min(n,1+Math.round((400*t-16)*(n-1)/368)));
+    inspect(name,snap((ev.clientX-box.left)/box.width),snap((ev.clientY-box.top)/box.height));
+  });
+  svg.addEventListener('keydown',ev=>{
+    const dirs={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],Enter:[0,0],' ':[0,0]};
+    if(!Object.hasOwn(dirs,ev.key))return;
+    ev.preventDefault();
+    const [a,b]=svg.selected,[dx,dy]=dirs[ev.key],n=state.n;
+    inspect(name,Math.max(1,Math.min(n,a+dx)),Math.max(1,Math.min(n,b+dy)));
+  });
+}
+function choices(){
+  const p=Number(el('prime').value), sel=el('side');
+  sel.replaceChildren();
+  for(const n of [4*p-2,4*p,4*p+2])sel.add(new Option(n+' × '+n,n));
+  sel.value=String(4*p);
+  render();
+}
+el('prime').addEventListener('change',choices);
+el('side').addEventListener('change',()=>render());
+el('example').onclick=()=>{el('prime').value='7';el('show').setAttribute('aria-pressed','true');choices()};
+el('show').onclick=()=>{el('show').setAttribute('aria-pressed',el('show').getAttribute('aria-pressed')==='true'?'false':'true');render(false)};
+el('next').onclick=()=>copied(selected+1);
+el('prev').onclick=()=>copied(selected-1);
+choices();
+</script>
+</body>
+</html>

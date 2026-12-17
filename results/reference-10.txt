@@ -1,0 +1,3 @@
+grid 13 budget 10
+visited 1010482828
+roots with a witness 0

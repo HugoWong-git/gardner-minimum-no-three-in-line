@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 261" role="img">
+<title>Axis and diagonal weights</title><desc>The extra axis weight increases near an edge. The two diagonal weights decline with distance from the center.</desc>
+<rect width="780" height="261" fill="#f0f5f4" rx="15"/>
+<g fill="#173449" font-size="11" font-family="Lato, Arial, sans-serif">
+<g transform="translate(10 10)">
+<rect width="378" height="241" rx="10" fill="white" stroke="#c3d6d3"/>
+<text x="21" y="29" text-anchor="start" font-size="18" fill="#173449" font-weight="700">Extra axis weight</text>
+<text x="30" y="195.0" text-anchor="middle" font-size="14" fill="#173449" font-weight="400">0</text>
+<path d="M48 190.0H342" stroke="#d7e4e6"/>
+<text x="30" y="63.0" text-anchor="middle" font-size="14" fill="#173449" font-weight="400">1</text>
+<path d="M48 58.0H342" stroke="#d7e4e6"/>
+<path d="M48.0 58V190" stroke="#d7e4e6"/>
+<text x="48.0" y="211" text-anchor="middle" font-size="14" fill="#173449" font-weight="400">0</text>
+<path d="M121.5 58V190" stroke="#d7e4e6"/>
+<text x="121.5" y="211" text-anchor="middle" font-size="14" fill="#173449" font-weight="400">¼</text>
+<path d="M195.0 58V190" stroke="#d7e4e6"/>
+<text x="195.0" y="211" text-anchor="middle" font-size="14" fill="#173449" font-weight="400">½</text>
+<path d="M268.5 58V190" stroke="#d7e4e6"/>
+<text x="268.5" y="211" text-anchor="middle" font-size="14" fill="#173449" font-weight="400">¾</text>
+<path d="M342.0 58V190" stroke="#d7e4e6"/>
+<text x="342.0" y="211" text-anchor="middle" font-size="14" fill="#173449" font-weight="400">1</text>
+<path d="M48 190H195L342 58" fill="none" stroke="#08725f" stroke-width="3.5"/>
+<text x="155" y="93" text-anchor="middle" font-size="16" fill="#08725f" font-weight="700">F(t) = max(0, 2t − 1)</text>
+<text x="195" y="232" text-anchor="middle" font-size="13" fill="#173449" font-weight="400">Distance t in units of 2n</text>
+</g>
+<g transform="translate(392 10)">
+<rect width="378" height="241" rx="10" fill="white" stroke="#c3d6d3"/>
+<text x="21" y="29" text-anchor="start" font-size="18" fill="#173449" font-weight="700">Diagonal weights</text>
+<text x="30" y="195.0" text-anchor="middle" font-size="14" fill="#173449" font-weight="400">0</text>
+<path d="M48 190.0H342" stroke="#d7e4e6"/>
+<text x="30" y="151.0" text-anchor="middle" font-size="14" fill="#173449" font-weight="400">1</text>
+<path d="M48 146.0H342" stroke="#d7e4e6"/>
+<text x="30" y="107.0" text-anchor="middle" font-size="14" fill="#173449" font-weight="400">2</text>
+<path d="M48 102.0H342" stroke="#d7e4e6"/>
+<text x="30" y="63.0" text-anchor="middle" font-size="14" fill="#173449" font-weight="400">3</text>
+<path d="M48 58.0H342" stroke="#d7e4e6"/>
+<path d="M48.0 58V190" stroke="#d7e4e6"/>
+<text x="48.0" y="211" text-anchor="middle" font-size="14" fill="#173449" font-weight="400">0</text>
+<path d="M121.5 58V190" stroke="#d7e4e6"/>
+<text x="121.5" y="211" text-anchor="middle" font-size="14" fill="#173449" font-weight="400">½</text>
+<path d="M195.0 58V190" stroke="#d7e4e6"/>
+<text x="195.0" y="211" text-anchor="middle" font-size="14" fill="#173449" font-weight="400">1</text>
+<path d="M268.5 58V190" stroke="#d7e4e6"/>
+<text x="268.5" y="211" text-anchor="middle" font-size="14" fill="#173449" font-weight="400">1½</text>
+<path d="M342.0 58V190" stroke="#d7e4e6"/>
+<text x="342.0" y="211" text-anchor="middle" font-size="14" fill="#173449" font-weight="400">2</text>
+<path d="M48 58L268.5 124L342 190" fill="none" stroke="#08725f" stroke-width="3.5"/>
+<path d="M48 146L195 190H342" fill="none" stroke="#a45707" stroke-width="3.5" stroke-dasharray="7 3"/>
+<text x="253" y="84" text-anchor="middle" font-size="15" fill="#08725f" font-weight="700">Multiple of 4</text>
+<text x="138" y="139" text-anchor="middle" font-size="15" fill="#a45707" font-weight="700">Other even</text>
+<text x="195" y="232" text-anchor="middle" font-size="13" fill="#173449" font-weight="400">Distance t in units of 2n</text>
+</g>
+</g></svg>

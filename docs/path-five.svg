@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 824 213" role="img" aria-label="Selected dots and required intersections in the first two path shapes.">
+<path d="M83 154L207 154" stroke="#c0d5dd" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M83 123L207 123" stroke="#c0d5dd" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M83 92L207 92" stroke="#c0d5dd" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M83 61L207 61" stroke="#c0d5dd" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M83 30L207 30" stroke="#c0d5dd" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M83 154L83 30" stroke="#c0d5dd" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M114 154L114 30" stroke="#c0d5dd" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M145 154L145 30" stroke="#c0d5dd" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M176 154L176 30" stroke="#c0d5dd" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M207 154L207 30" stroke="#c0d5dd" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="145" cy="92" r="7" fill="#036956" stroke="white" stroke-width="1.3"/>
+<circle cx="145" cy="61" r="7" fill="#036956" stroke="white" stroke-width="1.3"/>
+<circle cx="176" cy="92" r="7" fill="#036956" stroke="white" stroke-width="1.3"/>
+<circle cx="176" cy="30" r="7" fill="#036956" stroke="white" stroke-width="1.3"/>
+<circle cx="207" cy="30" r="7" fill="#036956" stroke="white" stroke-width="1.3"/>
+<circle cx="114" cy="92" r="6" fill="white" stroke="#c56215" stroke-width="2.7"/>
+<circle cx="114" cy="30" r="6" fill="white" stroke="#c56215" stroke-width="2.7"/>
+<circle cx="83" cy="92" r="6" fill="white" stroke="#c56215" stroke-width="2.7"/>
+<circle cx="145" cy="154" r="6" fill="white" stroke="#c56215" stroke-width="2.7"/>
+<circle cx="145" cy="30" r="6" fill="white" stroke="#48719a" stroke-width="2.7"/>
+<circle cx="176" cy="61" r="6" fill="white" stroke="#48719a" stroke-width="2.7"/>
+<text x="264" y="23" text-anchor="middle" fill="#112f43" font-family="Lato,Arial,sans-serif" font-weight="800" font-size="19">Shape 1</text>
+<circle cx="250" cy="65" r="5" fill="#036956" stroke="#036956" stroke-width="2"/>
+<text x="328" y="71" text-anchor="middle" fill="#112f43" font-family="Lato,Arial,sans-serif" font-weight="500" font-size="17">Selected dot</text>
+<circle cx="250" cy="100" r="5" fill="white" stroke="#48719a" stroke-width="2"/>
+<text x="328" y="106" text-anchor="middle" fill="#112f43" font-family="Lato,Arial,sans-serif" font-weight="500" font-size="17">Inside overlap</text>
+<circle cx="250" cy="135" r="5" fill="white" stroke="#c56215" stroke-width="2"/>
+<text x="328" y="141" text-anchor="middle" fill="#112f43" font-family="Lato,Arial,sans-serif" font-weight="500" font-size="17">Extra overlap</text>
+<text x="166" y="199" text-anchor="middle" fill="#44667a" font-family="Lato,Arial,sans-serif" font-weight="600" font-size="16">Offsets before scaling</text>
+<path d="M530 161L623 161" stroke="#c0d5dd" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M530 130L623 130" stroke="#c0d5dd" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M530 99L623 99" stroke="#c0d5dd" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M530 68L623 68" stroke="#c0d5dd" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M530 37L623 37" stroke="#c0d5dd" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M530 161L530 37" stroke="#c0d5dd" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M561 161L561 37" stroke="#c0d5dd" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M592 161L592 37" stroke="#c0d5dd" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="none"/>
+<path d="M623 161L623 37" stroke="#c0d5dd" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="none"/>
+<circle cx="561" cy="161" r="7" fill="#036956" stroke="white" stroke-width="1.3"/>
+<circle cx="561" cy="130" r="7" fill="#036956" stroke="white" stroke-width="1.3"/>
+<circle cx="592" cy="130" r="7" fill="#036956" stroke="white" stroke-width="1.3"/>
+<circle cx="592" cy="99" r="7" fill="#036956" stroke="white" stroke-width="1.3"/>
+<circle cx="623" cy="161" r="7" fill="#036956" stroke="white" stroke-width="1.3"/>
+<circle cx="530" cy="161" r="6" fill="white" stroke="#c56215" stroke-width="2.7"/>
+<circle cx="561" cy="37" r="6" fill="white" stroke="#c56215" stroke-width="2.7"/>
+<circle cx="561" cy="99" r="6" fill="white" stroke="#48719a" stroke-width="2.7"/>
+<circle cx="592" cy="161" r="6" fill="white" stroke="#48719a" stroke-width="2.7"/>
+<text x="680" y="23" text-anchor="middle" fill="#112f43" font-family="Lato,Arial,sans-serif" font-weight="800" font-size="19">Shape 2</text>
+<circle cx="666" cy="65" r="5" fill="#036956" stroke="#036956" stroke-width="2"/>
+<text x="744" y="71" text-anchor="middle" fill="#112f43" font-family="Lato,Arial,sans-serif" font-weight="500" font-size="17">Selected dot</text>
+<circle cx="666" cy="100" r="5" fill="white" stroke="#48719a" stroke-width="2"/>
+<text x="744" y="106" text-anchor="middle" fill="#112f43" font-family="Lato,Arial,sans-serif" font-weight="500" font-size="17">Inside overlap</text>
+<circle cx="666" cy="135" r="5" fill="white" stroke="#c56215" stroke-width="2"/>
+<text x="744" y="141" text-anchor="middle" fill="#112f43" font-family="Lato,Arial,sans-serif" font-weight="500" font-size="17">Extra overlap</text>
+<text x="582" y="199" text-anchor="middle" fill="#44667a" font-family="Lato,Arial,sans-serif" font-weight="600" font-size="16">Offsets before scaling</text>
+</svg>

@@ -1,0 +1,64 @@
+Five dots with all pair heights at most two
+Diameter (1, 0) sites, edges, triangles, valid triples, shapes 16 26 12 4 1
+Sites (1/5,-2/5) (1/5,2/5) (1/3,-2/3) (1/3,-1/3) (1/3,1/3) (1/3,2/3) (1/2,-1/2) (1/2,-1/4) (1/2,1/4) (1/2,1/2) (2/3,-2/3) (2/3,-1/3) (2/3,1/3) (2/3,2/3) (4/5,-2/5) (4/5,2/5)
+Edges AB AO BP CD CE CK DE DF DL DM EF EL EM FN GH GI GJ HI HJ IJ KL KM LM LN MN OP
+Valid DEL DEM DLM ELM
+Diameter (1, 1) sites, edges, triangles, valid triples, shapes 12 20 10 6 2
+Sites (-1/5,2/5) (0,1/2) (0,1) (1/3,2/3) (2/5,-1/5) (1/2,0) (1/2,1) (3/5,6/5) (2/3,1/3) (1,0) (1,1/2) (6/5,3/5)
+Edges AE AH BF BG BJ BK CD CF CI CJ CK DI DJ EL FG FK GJ GK HL IJ
+Valid BFG BFK BGJ BGK CFK FGK
+Diameter (2, 1) sites, edges, triangles, valid triples, shapes 16 32 22 16 5
+Sites (0,1) (0,2) (1/2,-1/2) (1/2,1) (2/3,-1/3) (4/5,8/5) (1,-1) (1,0) (1,1) (1,2) (6/5,-3/5) (4/3,4/3) (3/2,0) (3/2,3/2) (2,-1) (2,0)
+Edges AE AG AH AJ AP BD BH BI BJ CD CM CN DH DM DN EG GH GI GO GP HI HJ HO IJ IM IO IP JL JP LP MN MO
+Valid AGH AGP AHJ AJP BHI BHJ BIJ CDM CDN CMN DMN GHO GIO GIP HIO IJP
+Five-dot shapes followed by the possible extra dots
+(0,0) (0,1) (1,0) (1,2) (2,1) | (2,2)
+(0,0) (0,1) (1,0) (1,2) (2,2) | (-1,1) (2,1) (3,1)
+(0,0) (0,1) (1,1) (1,2) (2,0) | (-1,2) (2,-1)
+(0,0) (0,1) (1,2) (2,0) (2,1) | (1,-1)
+(0,0) (0,1) (1,2) (2,0) (2,2) | (1,-1) (3,1)
+(0,0) (0,3) (2,1) (2,4) (3,3) | (-1,1)
+(0,1) (0,2) (1,0) (1,3) (2,1) | (2,0) (2,2) (2,3)
+(0,1) (1,0) (1,3) (3,4) (4,3) | (3,1)
+Seven-dot reduction
+2 dots 3 shapes
+3 dots 17 shapes
+4 dots 37 shapes
+5 dots 104 shapes
+6 dots 57 shapes
+7 dots 5 shapes
+(0,0) (0,3) (3,0) (3,6) (5,7) (6,3) (6,6) score 2133/140
+(0,0) (2,5) (2,6) (3,4) (3,6) (4,4) (4,5) score 929/60
+(0,0) (3,6) (3,7) (4,5) (4,7) (5,5) (5,6) score 1591/105
+(0,0) (4,7) (4,8) (5,6) (5,8) (6,6) (6,7) score 2533/168
+(0,1) (0,2) (1,0) (1,3) (2,0) (2,3) (3,1) score 16
+7 dots. Lines as (a,b,c) for ax+by=c
+(0,1,0) (0,1,1) (0,1,3) (1,-2,-4) (1,-2,1) (1,-1,-2) (1,-1,-1) (1,-1,2) (1,0,0) (1,0,1) (1,0,2) (1,1,1) (1,1,2) (1,1,4) (1,2,2) (1,3,6) (2,-1,-1) (2,1,2) (2,1,7) (3,-1,3) (3,1,6)
+Off-dot lattice intersections by multiplicity {2: 43, 3: 1} loss 45 radius 15/2
+300 maximum 4713 offsets (0,-1)
+301 maximum 4729 offsets (0,-1)
+302 maximum 4744 offsets (0,-2) (0,-1) (0,0)
+303 maximum 4761 offsets (-1,-2)
+304 maximum 4778 offsets (0,-1)
+305 maximum 4793 offsets (-1,-1) (0,-1)
+306 maximum 4809 offsets (0,-1)
+307 maximum 4824 offsets (-1,-2) (-1,0) (0,-2)
+308 maximum 4840 offsets (0,-2) (0,-1) (0,0)
+309 maximum 4857 offsets (0,-1)
+310 maximum 4874 offsets (0,-1)
+311 maximum 4890 offsets (-1,-2)
+8 dots. Lines as (a,b,c) for ax+by=c
+(0,1,0) (0,1,1) (0,1,2) (0,1,3) (1,-3,-3) (1,-2,-4) (1,-2,1) (1,-1,-2) (1,-1,-1) (1,-1,1) (1,-1,2) (1,0,0) (1,0,1) (1,0,2) (1,0,3) (1,1,1) (1,1,2) (1,1,4) (1,1,5) (1,2,2) (1,2,7) (1,3,6) (2,-1,-1) (2,-1,4) (2,1,2) (2,1,7) (3,-1,3) (3,1,6)
+Off-dot lattice intersections by multiplicity {2: 80, 3: 4} loss 88 radius 15/2
+300 maximum 6252 offsets (-2,-1) (-1,-2) (-1,-1) (-1,0) (0,-1)
+301 maximum 6272 offsets (-3,-2) (-3,-1) (-2,-3) (-2,-2) (-2,-1) (-2,0) (-1,-3) (-1,-2) (-1,-1) (-1,0) (0,-2) (0,-1)
+302 maximum 6294 offsets (-2,-2) (-2,-1) (-2,0) (-1,-2) (-1,0) (0,-2) (0,-1) (0,0)
+303 maximum 6316 offsets (-2,-2) (-2,-1) (-1,-2) (-1,-1)
+304 maximum 6340 offsets (-1,-1)
+305 maximum 6360 offsets (-2,-2) (-2,-1) (-1,-2) (-1,-1)
+306 maximum 6380 offsets (-2,-1) (-1,-2) (-1,-1) (-1,0) (0,-1)
+307 maximum 6400 offsets (-3,-2) (-3,-1) (-2,-3) (-2,-2) (-2,-1) (-2,0) (-1,-3) (-1,-2) (-1,-1) (-1,0) (0,-2) (0,-1)
+308 maximum 6422 offsets (-2,-2) (-2,-1) (-2,0) (-1,-2) (-1,0) (0,-2) (0,-1) (0,0)
+309 maximum 6444 offsets (-2,-2) (-2,-1) (-1,-2) (-1,-1)
+310 maximum 6468 offsets (-1,-1)
+311 maximum 6488 offsets (-2,-2) (-2,-1) (-1,-2) (-1,-1)

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gardner’s grid · Double and fill</title>
+<style>
+:root{--ink:#112f40;--muted:#455e6b;--paper:#f7f7f1;--teal:#086655;--orange:#a44600;--blue:#315e99;--rule:#c7d6d4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Lato,Calibri,Arial,sans-serif}
+main{max-width:1130px;margin:auto;padding:0 24px 34px}
+header,nav,.brand,.controls,.key,.key span,figcaption,.bottom,.score,.group{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,figcaption,.bottom,.score{justify-content:space-between}
+header{border-bottom:1px solid #9bbeb6;padding:15px 0 12px}
+.brand,.tag{text-transform:uppercase;letter-spacing:.12em;font-weight:800;font-size:12px;color:var(--teal)}
+.brand{font-size:13px}
+nav{gap:19px;font-size:14px;font-weight:bold}
+a{color:var(--teal);text-underline-offset:.17em}
+h1,h2,p,figure{margin:0}
+h1,h2{font:normal 25px/1.16 Georgia,serif;letter-spacing:-.02em}
+h1{margin:17px 0 5px;font-size:clamp(32px,4.3vw,46px)}
+p{hyphens:auto;text-align:justify}
+.lead{color:var(--muted);max-width:825px}
+.controls{margin:17px 0 14px;font-weight:bold;font-size:14px}
+button,select{background:#fff;border:1px solid #aac2bf;border-radius:6px;font:700 14px Lato,Calibri,Arial,sans-serif;color:var(--ink);padding:8px 12px;min-height:37px;cursor:pointer}
+button.primary{background:var(--teal);border-color:var(--teal);color:white}
+button:hover,select:hover{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+:focus-visible{outline:3px solid #b95c00;outline-offset:3px}
+#run{color:var(--muted);font-size:14px;font-weight:400;margin-left:auto}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+figure{background:white;border:1px solid var(--rule);border-radius:12px;padding:14px 18px 13px}
+figcaption h2{font:800 20px Lato,Calibri,Arial,sans-serif;font-variant-numeric:tabular-nums}
+figcaption span{font-weight:700;color:var(--muted);font-size:15px}
+svg.grid{display:block;width:100%;max-width:286px;margin:6px auto;aspect-ratio:1;cursor:crosshair;touch-action:manipulation}
+.bottom{border-top:1px solid #dde8e6;padding-top:9px;font-weight:bold;gap:4px}
+.ratio{font-variant-numeric:tabular-nums;font-size:15px}
+.flag{display:inline-block;font-size:13px;color:var(--muted);padding:3px 8px;background:#f1f2ee;border-radius:5px}
+.good{color:#065644;background:#e1f4ec}
+.key{font-size:14px;color:var(--muted);justify-content:center;gap:24px;margin:10px 0}
+.key span{gap:7px}
+i{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--teal)}
+i.orange{background:var(--orange)}
+i.blue{background:var(--blue)}
+#site{display:block;text-align:center;background:#e7efed;color:var(--ink);font-size:15px;border-radius:7px;padding:10px 14px}
+.score{background:var(--ink);color:white;border-radius:10px;margin:14px 0 19px;padding:15px 19px;gap:12px}
+#verdict{font-size:17px;font-weight:700}
+#sum{font:normal 20px/1.4 Georgia,serif;font-variant-numeric:tabular-nums}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.how h2{font-size:23px;margin-bottom:7px}
+.how p{margin-bottom:9px}
+footer{font-size:14px;border-top:1px solid var(--rule);margin-top:12px;padding-top:12px;color:var(--muted)}
+#story{font-variant-numeric:tabular-nums}
+@media(max-width:880px){
+main{padding:0 16px 25px}
+.cards{gap:9px}
+figure{padding:10px 11px}
+figcaption h2{font-size:18px}
+.bottom{justify-content:center;gap:8px}
+}
+@media(max-width:670px){
+main{max-width:475px}
+header{gap:7px}
+.controls{gap:8px}
+#run{margin:0;width:100%}
+.cards,.how{grid-template-columns:1fr;gap:12px}
+figure{padding:12px 16px}
+.bottom{justify-content:space-between}
+figcaption h2{font-size:19px}
+.key{gap:7px 15px}
+.key span{font-size:13px}
+nav{gap:8px 15px}
+#sum{font-size:18px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg aria-hidden="true" width="31" height="31" viewBox="0 0 32 32">
+<path d="M3 16H29M16 3V29M3 3L29 29" stroke="#86a9a2" stroke-width="1.5"/>
+<g fill="#086a58"><circle cx="4" cy="4" r="3.2"/><circle cx="4" cy="16" r="3.2"/><circle cx="16" cy="4" r="3.2"/><circle cx="28" cy="16" r="3.2"/><circle cx="16" cy="28" r="3.2"/></g><circle cx="16" cy="16" r="2.6" fill="#fff" stroke="#ac5100" stroke-width="1.8"/></svg>Gardner’s grid</div>
+<nav><a href="shifted.html">Two completions</a><a href="index.html">Small grids</a><a href="large.html">Large grids</a><a href="docs/Doubling.pdf">Read the proof</a></nav>
+</header>
+<h1>Double the grid, then fill it</h1>
+<p class="lead">Place dots until every empty site would make three in a line. Double both coordinates, fill again and repeat once more. At least one of the three grids will use at most <strong>61/36 times its side length</strong> in dots.</p>
+<div class="controls">
+<div class="group"><label for="side">Starting side</label><select id="side"></select></div>
+<button type="button" class="primary" id="shuffle">Shuffle the order</button>
+<button type="button" id="rows">Fill by row</button>
+<button type="button" id="example">Paper example</button>
+<span id="run"></span>
+</div>
+<div class="cards" id="cards"></div>
+<noscript>Enable JavaScript to run this example, or read the proof linked above.</noscript>
+<div class="key"><span><i></i>First grid</span><span><i class="orange"></i>Added on the second</span><span><i class="blue"></i>Added on the third</span></div>
+<output id="site">Select any site to inspect it. You can also focus a grid and move with the arrow keys.</output>
+<div class="score" aria-live="polite" aria-atomic="true">
+<div id="verdict"></div>
+<div id="sum"></div>
+</div>
+<div class="how">
+<section><h2>What stays the same?</h2>
+<p>Number columns and rows from 1, starting at the top left. A dot at (1, 2) moves to (2, 4), then to (4, 8). Straight lines stay straight. A site blocked by a pair stays blocked after doubling.</p>
+<p id="story"></p></section>
+<section><h2>Why must one grid qualify?</h2>
+<p>Call the three dot counts <em>p</em>, <em>q</em> and <em>r</em>. For any starting side <em>n</em> and any legal filling order, the <a href="docs/Doubling.pdf">line-counting proof</a> gives <strong>8p + 8q + 3r ≤ 61n</strong>.</p>
+<p>Divide by 36<em>n</em>. The left side is a weighted average of the three ratios, with weights 8, 16 and 12. At least one ratio is as small as the average or smaller. This is a guarantee about the three sizes together.</p></section>
+</div>
+<footer>Generated by OpenAI Codex. These are complete examples. A different order may finish with fewer dots. The checks use exact integers before rounding the displayed ratios. This demonstration works offline.</footer>
+</main>
+<script>
+'use strict';
+const get=id=>document.getElementById(id);
+const colors=['#076b59','#ac5100','#315e99'];
+const side=get('side');
+for(let n=1;n<=12;n++)side.add(new Option(n,n));
+let chain=[],trial=0;
+const cards=[];
+const tip='Select any site to inspect it. You can also focus a grid and move with the arrow keys.';
+function gcd(a,b){while(b)[a,b]=[b,a%b];return Math.abs(a)}
+// Keep one witness pair for each blocked site, including points between the dots.
+function finish(m,previous,stage,order,seed) {
+  const id=(x,y)=>(y-1)*m+x-1, cells=Array(m*m).fill(null), dots=[];
+  function add(x,y,origin){
+    if(cells[id(x,y)])throw Error('Illegal initial pattern');
+    for(let k=0;k<dots.length;k++){
+      const [a,b]=dots[k],g=gcd(a-x,b-y),dx=(a-x)/g,dy=(b-y)/g;
+      for(const sign of [-1,1]){
+        for(let i=x+sign*dx,j=y+sign*dy;i>0&&j>0&&i<=m&&j<=m;i+=sign*dx,j+=sign*dy){
+          const t=id(i,j);
+          if(!cells[t])cells[t]={pair:[k,dots.length]};
+        }
+      }
+    }
+    cells[id(x,y)]={dot:dots.length};
+    dots.push([x,y,origin]);
+  }
+  for(const [x,y,k] of previous)add(2*x,2*y,k);
+  if(!stage&&order==='example'){
+    for(let x=1;x<=3;x++)for(let y=1;y<=3;y++)if(x!==y)add(x,y,0);
+  }
+  const sequence=Array.from(cells.keys());
+  if(order==='shuffle'){
+    let state=(Math.imul(seed,2654435761)^m)>>>0;
+    for(let k=sequence.length-1;k>0;k--){
+      state=(Math.imul(1664525,state)+1013904223)>>>0;
+      const i=Math.floor(state/4294967296*(k+1));
+      [sequence[i],sequence[k]]=[sequence[k],sequence[i]];
+    }
+  }
+  for(const t of sequence)if(!cells[t])add(t%m+1,Math.floor(t/m)+1,stage);
+  return {m,dots,cells};
+}
+const xy=(a,m)=>12+(a-1)*264/Math.max(1,m-1);
+function inspect(k,x,y){
+  const {m,dots,cells}=chain[k], cell=cells[(y-1)*m+x-1];
+  for(const c of cards)c.querySelector('.marks').replaceChildren();
+  const tag=m+' × '+m+' · ('+x+', '+y+')';
+  const coord=([a,b])=>'('+a+', '+b+')';
+  const ring=(a,b,n,color)=>'<circle cx="'+(n===1?144:xy(a,n))+'" cy="'+(n===1?144:xy(b,n))+'" r="'+Math.min(12,94/n+2.4)+'" fill="none" stroke="'+color+'" stroke-width="1.8"/>';
+  if(cell.pair){
+    const [a,b]=cell.pair.map(i=>dots[i]);
+    const xs=[x,a[0],b[0]],ys=[y,a[1],b[1]];
+    const first=xs[0]===xs[1]?ys:xs;
+    const i=first.indexOf(Math.min(...first)),j=first.indexOf(Math.max(...first));
+    cards[k].querySelector('.marks').innerHTML='<path d="M'+xy(xs[i],m)+' '+xy(ys[i],m)+'L'+xy(xs[j],m)+' '+xy(ys[j],m)+'" stroke="#b33f37" stroke-width="2" opacity=".8"/>'+ring(x,y,m,'#b33f37');
+    get('site').textContent=tag+' is blocked. Adding a dot there would line up with '+coord(a)+' and '+coord(b)+'.';
+  }else{
+    const index=cell.dot,origin=dots[index][2], path=[];
+    for(let i=origin;i<=2;i++){
+      const [a,b]=chain[i].dots[index];
+      path.push(coord([a,b]));
+      cards[i].querySelector('.marks').innerHTML=ring(a,b,chain[i].m,'#112f40');
+    }
+    get('site').textContent=tag+' is a dot from grid '+(origin+1)+'. Its positions are '+path.join(' → ')+'. It scores '+[19,11,3][origin]+' points on the final grid.';
+  }
+  cards[k].selected=[x,y];
+}
+for(let k=0;k<3;k++){
+  const card=document.createElement('figure');
+  card.innerHTML='<figcaption><h2></h2><span></span></figcaption><svg class="grid" tabindex="0" role="img" aria-describedby="site" viewBox="0 0 288 288"></svg><div class="bottom"><span class="ratio"></span><span class="flag"></span></div>';
+  const svg=card.querySelector('svg');
+  svg.addEventListener('click',event=>{
+    const m=chain[k].m,rect=svg.getBoundingClientRect();
+    const snap=t=>Math.min(m,Math.max(1,1+Math.round((t*288-12)*(m-1)/264)));
+    inspect(k,snap((event.clientX-rect.left)/rect.width),snap((event.clientY-rect.top)/rect.height));
+  });
+  svg.addEventListener('keydown',event=>{
+    const directions={ArrowLeft:[-1,0],ArrowUp:[0,-1],ArrowDown:[0,1],ArrowRight:[1,0],Enter:[0,0],' ':[0,0]};
+    if(!(event.key in directions))return;
+    event.preventDefault();
+    const [dx,dy]=directions[event.key],m=chain[k].m,[x,y]=card.selected;
+    inspect(k,Math.max(1,Math.min(m,x+dx)),Math.max(1,Math.min(m,y+dy)));
+  });
+  get('cards').appendChild(card);cards.push(card);
+}
+function draw(card,{m,dots}) {
+  const good=36*dots.length<=61*m,svg=card.querySelector('svg');
+  card.selected=[1,1];
+  card.querySelector('h2').textContent=m+' × '+m;
+  card.querySelector('figcaption span').textContent=dots.length+(dots.length===1?' dot':' dots');
+  const label=card.querySelector('.flag');
+  label.textContent=good?'✓ Within bound':'Above bound';
+  label.classList.toggle('good',good);
+  card.querySelector('.ratio').textContent=dots.length+' / '+m+((1000*dots.length)%m?' ≈ ':' = ')+(dots.length/m).toFixed(3);
+  svg.setAttribute('aria-label',m+' by '+m+' grid, '+dots.length+' dots. Arrow keys or Enter to inspect a site.');
+  let lines='';
+  for(let j=1;j<=m;j++)lines+='M12 '+xy(j,m)+'H276 M'+xy(j,m)+' 12V276 ';
+  const grid=m>1?'<path d="'+lines+'" stroke="#b6cdca" stroke-width="'+(m>20 ? .7 : 1)+'"/>':'';
+  svg.innerHTML=grid+dots.map(([x,y,k])=>'<circle cx="'+(m===1?144:xy(x,m))+'" cy="'+(m===1?144:xy(y,m))+'" r="'+Math.min(9,92/m)+'" fill="'+colors[k]+'"/>').join('')+'<g class="marks"></g>';
+}
+function run(order){
+  const n=Number(side.value);
+  if(order==='shuffle')trial++;
+  chain=[];
+  for(let k=0;k<3;k++){
+    const entry=finish(n*(2**k),k?chain[k-1].dots:[],k,order,trial);
+    chain.push(entry);draw(cards[k],entry);
+  }
+  const [p,q,r]=chain.map(s=>s.dots.length),score=8*p+8*q+3*r;
+  const hits=chain.filter(s=>36*s.dots.length<=61*s.m).length;
+  if(score>61*n||!hits)throw Error('Bound failed');
+  get('site').textContent=tip;
+  get('run').textContent=order==='example'?'From page 1 of the proof':order==='rows'?'Top to bottom, left to right':'Shuffled order '+trial;
+  get('verdict').textContent=hits===3?'All three grids meet the bound':hits===2?'Two grids meet the bound':'One grid meets the bound';
+  get('sum').textContent='8 × '+p+' + 8 × '+q+' + 3 × '+r+' = '+score+' ≤ '+61*n;
+  get('story').textContent='On the last grid, give each original dot 19 points, each dot added on the second grid 11, and each dot added on the last grid 3. That gives '+p+' × 19 + '+(q-p)+' × 11 + '+(r-q)+' × 3 = '+score+' points.';
+}
+function example(){side.value='3';run('example')}
+side.addEventListener('change',()=>run('rows'));
+get('example').onclick=example;
+get('rows').onclick=()=>run('rows');
+get('shuffle').onclick=()=>run('shuffle');
+example();
+</script>
+</body>
+</html>
